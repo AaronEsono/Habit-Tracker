@@ -1,5 +1,6 @@
 package aeb.proyecto.domain.usecase.habit
 
+import aeb.proyecto.alarmmanager.NotificationUtils
 import aeb.proyecto.room.entities.HabitDay
 import aeb.proyecto.room.entities.relations.HabitWithDailyHabit
 import aeb.proyecto.room.model.classes.DAILY_TAG
@@ -7,22 +8,27 @@ import aeb.proyecto.room.model.classes.MONTHLY_TAG
 import aeb.proyecto.room.model.classes.RECURRING_TAG
 import aeb.proyecto.room.model.classes.WEEKLY_TAG
 import aeb.proyecto.room.repository.HabitWithDailyHabitRepo
+import aeb.proyecto.room.repository.HabitWithNotificacionRepo
 import kotlinx.coroutines.flow.Flow
 import java.time.DayOfWeek
 import java.time.LocalDate
 import javax.inject.Inject
 
 /**
- * Domain Use Case driving the operational tracking matrix of the application's primary dashboard.
- * Coordinates time-windowed queries and CRUD transactions over individual completion markers ([HabitDay])
- * and relational habit logs.
+ * Domain use case responsible for managing and querying daily habit tracking data
+ * for the application's primary dashboard and reactive calendar interfaces.
  *
- * Designed to power reactive calendar interfaces by streaming targeted state vectors.
+ * Coordinates time-windowed queries and CRUD transactions over individual
+ * completion markers ([HabitDay]) and relational habit logs.
  *
- * @property habitWithDailyHabitRepo The operational repository contract bridging relational habit-progress schemas.
+ * @property habitWithDailyHabitRepo The repository contract managing relational habit-progress schemas.
+ * @property habitWithNotificationRepo The repository contract managing habit-related notifications.
+ * @property notificationUtils Utility class for handling alarm and notification operations.
  */
 class GetDailyHabitUseCase @Inject constructor(
-    private val habitWithDailyHabitRepo: HabitWithDailyHabitRepo
+    private val habitWithDailyHabitRepo: HabitWithDailyHabitRepo,
+    private val habitWithNotificationRepo: HabitWithNotificacionRepo,
+    private val notificationUtils: NotificationUtils
 ){
 
     /**
@@ -90,11 +96,18 @@ class GetDailyHabitUseCase @Inject constructor(
     }
 
     /**
-     * Permanently purges a habit structure along with all its historical completion records from local storage.
+     * Deletes a habit and its associated notifications and daily records.
      *
-     * @param id The unique database key identifier of the habit targeted for absolute eviction.
+     * This function performs the following operations:
+     * 1. Retrieves all notification IDs associated with the specified habit.
+     * 2. Cancels any scheduled alarms for each of those notification IDs.
+     * 3. Deletes the habit from the repository.
+     *
+     * @param id The unique identifier of the habit to be deleted.
      */
     fun deleteHabit(id:Long){
+        val notificationIds = habitWithNotificationRepo.getAllNotificationsWithId(id).map { it.id }
+        notificationIds.forEach { idNotification -> notificationUtils.cancelAlarm(idNotification) }
         habitWithDailyHabitRepo.deleteHabit(id)
     }
 
