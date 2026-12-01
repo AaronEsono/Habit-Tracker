@@ -42,7 +42,7 @@ object NotificationModule {
         stopWatchHelper: StopWatchHelper
     ): NotificationCompat.Builder {
         return NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_achievement)
+            .setSmallIcon(R.drawable.notification_logo_foreground)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setOnlyAlertOnce(true)

@@ -72,7 +72,7 @@ class AlarmService : BroadcastReceiver() {
             val habitCustomColor = Color(data.color)
 
             val notification = NotificationCompat.Builder(context, CHANNEL)
-                .setSmallIcon(R.drawable.ic_achievement)
+                .setSmallIcon(R.drawable.notification_logo_foreground)
                 .setColor(habitCustomColor.toArgb())
                 .setContentTitle(data.name)
                 .setContentText(context.getString(R.string.notification_subtitle, data.name))

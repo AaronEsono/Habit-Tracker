@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -10,6 +12,18 @@ plugins {
     alias(libs.plugins.google.services)
 }
 
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+
+val keystoreProperties = Properties().apply {
+    require(keystorePropertiesFile.isFile) {
+        "No se encuentra keystore.properties en la raíz del proyecto"
+    }
+
+    keystorePropertiesFile.inputStream().use { input ->
+        load(input)
+    }
+}
+
 android {
     namespace = "aeb.proyecto.habittracker"
     compileSdk = 36
@@ -20,7 +34,7 @@ android {
 
     defaultConfig {
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName =  project.properties["versionName"].toString()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -29,6 +43,24 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file(
+                keystoreProperties.getProperty("storeFile")
+                    ?: error("Falta storeFile en keystore.properties")
+            )
+
+            storePassword = keystoreProperties.getProperty("storePassword")
+                ?: error("Falta storePassword en keystore.properties")
+
+            keyAlias = keystoreProperties.getProperty("keyAlias")
+                ?: error("Falta keyAlias en keystore.properties")
+
+            keyPassword = keystoreProperties.getProperty("keyPassword")
+                ?: error("Falta keyPassword en keystore.properties")
+        }
     }
 
     buildTypes {
@@ -46,7 +78,7 @@ android {
                 "proguard-rules.pro"
             )
 
-            signingConfig = signingConfigs.findByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 

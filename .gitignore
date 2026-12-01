@@ -17,3 +17,14 @@ local.properties
 /app/src/main/res/values/web_client_id.xml
 /core/authentication/src/main/res/values/web_id.xml
 /.kotlin/errors
+/app/release/app-release.aab
+keystore.properties
+
+# Claves privadas
+*.jks
+*.keystore
+
+# Artefactos de compilación Android
+**/build/
+*.aab
+*.apk
