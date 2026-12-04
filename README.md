@@ -1,54 +1,66 @@
-💻 Habit Tracker
+# 💻 Habit Tracker
 
-- Habit Tracker es una app para mantener controlados tus hábitos y poder hacer un seguimiento de ellos día a día.
+**Habit Tracker** is an Android application designed to help you build and track habits, monitor your progress with detailed statistics and tools, manage your time with timers and stopwatches, and stay on track with customizable notifications. It features an intuitive, customizable interface along with cloud backup and sync support.
 
-📘 Apartados
+## 📘 Table of Contents
 
-- Herramientas utilizadas
-- Otros apartados
-- Cómo probar la app
-- Cómo usar
-- Uso de la app
+- [Tech Stack](#-tech-stack)
+- [Key Features & Highlights](#-key-features--highlights)
+- [Getting the App](#-getting-the-app)
+- [Setup & Requirements](#-setup--requirements)
+- [Project Structure & Module Docs](#-project-structure--module-docs)
+- [How to Use](#-how-to-use)
 
-🛠️ Herramientas utilizadas
+## 🛠️ Tech Stack
 
-- Jetpack Compose
-- Navegación de tipado seguro
-_ Arquitectura MVVM
-- Corrutinas
-- Room
-- DataStore
-- Inyección de dependencias (Dagger-Hilt)
-- AlarmManager
-- Firebase Auth
-- Firebase Crashlytics
-- Firebase Analytics
-- Firebase Firestore
-- Credential Manager
+- **UI & Architecture:** Jetpack Compose, Type-Safe Navigation, MVVM
+- **Asynchronous & Background:** Kotlin Coroutines, Foreground Service
+- **Local Storage & DI:** Room, DataStore, Dagger-Hilt
+- **Scheduling & Auth:** AlarmManager, Credential Manager
+- **Firebase:** Firebase Auth, Firebase Crashlytics, Firebase Analytics, Firebase Firestore
 
-🛠️ Otros apartados
+## ✨ Key Features & Highlights
 
-- Varios temas (4 temas)
-- Traducción de la aplicación al inglés y al español con stringResources
+- **Multiple Themes:** 8 color themes available (and counting).
+- **Localization:** English and Spanish support powered by `stringResources`.
+- **Customizable Week Start:** Choose which day of the week your calendar/week starts on.
+- **Timer Overlay:** Configure a floating overlay on top of other apps while running a timer.
 
-✨ Cómo probar la app
-- Dentro de app/app_apk teneis la apk de la aplicación.
-- También teneis un QR por si lo quereis descargar de esa forma.
+## 📲 Getting the App
 
-✨ Cómo usar
+- Available on Google Play: `[XX]`
 
-- Clona el proyecto con: https://github.com/AaronEsono/Habit-Tracker.git
-- Actualiza la versión de Gradle
-- Con esto, el proyecto no funcionará, ya que faltaría implementar vuestro fichero de Firebase, llamado google-services.json.
-- Para crear vuestro fichero de Firebase, cread un nuevo proyecto aquí: https://console.firebase.google.com/u/0/
-- Dentro de este, os pedirá el nombre del paquete, el cual es este: aeb.proyecto.habittracker
-- Pegad el fichero donde se indica.
+## ⚙️ Setup & Requirements
 
-🚀 Uso de la app
+If you want to clone and build the project locally:
 
-- Pulsa el botón de arriba en la pantalla de hábitos para crear uno.
-- Rellena el nombre del hábito y las veces que lo quieres hacer al día.
-- Una vez creado, pulsando el botón +, sumas 1 al contador de veces hecho.
-- En el apartado de opciones, puedes cambiar el tema y registrarte en la app para guardar tu progreso en la nube y transferir los datos a otro teléfono si lo necesitas.
-- Todavía en la versión lanzada no se puede autenticar con Google porque me falta la clave. Sin embargo, si clonáis el proyecto, podéis autenticaros de esta manera.
-- Si no has podido rellenar hábitos de días anteriores, pulsa en el hábito y, en el botón del calendario, podrás marcar los días anteriores.
+1. Clone the repository.
+2. Create a Firebase project and place your own `google-services.json` file inside the `app/` directory to enable Firebase services.
+3. Open the project in **Android Studio** (JDK 17+ recommended), sync Gradle, and run the app.
+
+## 📁 Project Structure & Module Docs
+
+Each module contains its own dedicated `README.md` with technical details:
+
+- **`build-logic/`** — Custom Gradle build conventions and plugins ([README](build-logic/README.md))
+- **`app/`** — Application entry point, navigation shell, and app-level wiring ([README](app/README.md))
+- **`core/`** — Shared infrastructure and business logic modules:
+    - `alarmManager` ([README](core/alarmManager/README.md))
+    - `analytics` ([README](core/analytics/README.md))
+    - `authentication` ([README](core/authentication/README.md))
+    - `datastore` ([README](core/datastore/README.md))
+    - `domain` ([README](core/domain/README.md))
+    - `firestore` ([README](core/firestore/README.md))
+    - `language` ([README](core/language/README.md))
+    - `room` ([README](core/room/README.md))
+    - `stopWatch` ([README](core/stopWatch/README.md))
+    - `ui` ([README](core/ui/README.md))
+- **`feature/`** — Feature-specific modules *(add links to each feature's `README.md` as needed)*
+
+## 🚀 How to Use
+
+- **Create a habit:** Tap the button in the bottom-left corner, enter at least the habit name and target count, and configure any additional parameters.
+- **Log progress:** Tap the `+` button on a habit and select the date to record completions for any day.
+- **Track statistics:** Open the statistics screen to view your overall progress across all habits since day one.
+- **Use timers and stopwatches:** Go to the timer screen to set up stopwatches, countdown timers, or interval timers. Link a timer to a habit to log your progress afterward.
+- **Settings, cloud sync, and legal info:** In the settings screen, switch themes, sign in to back up and transfer your data across devices, contact the developer by email to report issues, or review the Privacy Policy and Terms of Use.
