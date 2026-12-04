@@ -42,7 +42,7 @@ If you want to clone and build the project locally:
 
 Each module contains its own dedicated `README.md` with technical details:
 
-- **`build-logic/`** — Custom Gradle build conventions and plugins ([README](build-logic/README.md))
+- **`build-logic/`** — Custom Gradle build conventions and plugins ([README](build-logic/convention/README.md))
 - **`app/`** — Application entry point, navigation shell, and app-level wiring ([README](app/README.md))
 - **`core/`** — Shared infrastructure and business logic modules:
     - `alarmManager` ([README](core/alarmManager/README.md))
