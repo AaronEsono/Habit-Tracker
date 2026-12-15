@@ -55,7 +55,14 @@ Each module contains its own dedicated `README.md` with technical details:
     - `room` ([README](core/room/README.md))
     - `stopWatch` ([README](core/stopWatch/README.md))
     - `ui` ([README](core/ui/README.md))
-- **`feature/`** — Feature-specific modules *(add links to each feature's `README.md` as needed)*
+- **`feature/`** — Feature-specific UI and presentation modules:
+  - `addHabit` ([README](feature/addHabit/README.md))
+  - `habit` ([README](feature/habit/README.md))
+  - `logIn` ([README](feature/logIn/README.md))
+  - `save` ([README](feature/save/README.md))
+  - `settings` ([README](feature/settings/README.md))
+  - `statistics` ([README](feature/statistics/README.md))
+  - `timer` ([README](feature/timer/README.md))
 
 ## 🚀 How to Use
 
